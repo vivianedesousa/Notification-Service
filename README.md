@@ -1,23 +1,23 @@
 # Notification-Service
 
-Microserviço desenvolvido com Spring Boot e Apache Kafka responsável pelo consumo, processamento e gerenciamento de eventos assíncronos relacionados a agendamentos hospitalares.
+Microservice developed with Spring Boot and Apache Kafka, responsible for consuming, processing, and managing asynchronous events related to hospital appointments.
 
-A aplicação segue o padrão de arquitetura orientada a eventos (Event-Driven Architecture), consumindo mensagens Kafka para tratar operações de criação, atualização, cancelamento e finalização de consultas médicas.
+The application follows the Event-Driven Architecture pattern, consuming Kafka messages to handle operations involving the creation, updating, cancellation, and completion of medical appointments.
 
-O serviço também implementa estratégias de tolerância a falhas utilizando Retry Pattern e Dead Letter Topic (DLT), garantindo maior resiliência e confiabilidade no processamento das mensagens.
+The service also implements fault-tolerance strategies using the Retry Pattern and Dead Letter Topic (DLT), providing greater resilience and reliability in message processing.
 
-##  Objetivo
+## Purpose
 
-Este serviço consome eventos enviados via Apache Kafka e processa notificações de:
+This service consumes events sent through Apache Kafka and processes notifications related to:
 
-- criação de consultas
-- atualização de consultas
-- cancelamento de consultas
-- finalização de consultas
+- Appointment creation
+- Appointment updates
+- Appointment cancellations
+- Appointment completion
 
 ---
 
-##  Tecnologias utilizadas
+## Technologies Used
 
 - Java 17
 - Spring Boot
@@ -28,9 +28,9 @@ Este serviço consome eventos enviados via Apache Kafka e processa notificaçõe
 - SLF4J
 - YAML Configuration
 
-## 📂 Estrutura do Projeto
+## Project Structure
 
-    bash
+```text
 src/main/java
 │
 ├── consumer
@@ -50,44 +50,43 @@ src/main/java
 │   └── KafkaErrorConfig
 │
 └── NotificationServiceApplication
+```
 
+## Configuration
 
+The application settings are defined in the following file:
 
-##  Configuração
-
-As configurações da aplicação estão no arquivo:
-
-bash
+```text
 src/main/resources/application.yaml
+```
 
+Example Kafka configuration:
 
-Exemplo de configuração Kafka:
-
-  yaml
+```yaml
 spring:
   kafka:
     bootstrap-servers: localhost:9092
+```
 
+## How to Run the Project
 
-##  Como executar o projeto
-
-### Pré-requisitos
+### Prerequisites
 
 - Java 17+
 - Maven
-- Apache Kafka rodando localmente
+- Apache Kafka running locally
 
 ---
 
-### Clonar o repositório
+### Clone the Repository
 
 ```bash
-git clone https://github.com/seu-usuario/Notification-Service.git
+git clone https://github.com/your-username/Notification-Service.git
 ```
 
 ---
 
-### Executar aplicação
+### Run the Application
 
 Linux/Mac:
 
@@ -101,23 +100,20 @@ Windows:
 mvnw.cmd spring-boot:run
 ```
 
+## How It Works
 
-## Funcionamento
+The service listens to Kafka topics related to medical appointment events and automatically processes notifications.
 
-O serviço escuta tópicos Kafka relacionados aos eventos de agendamento médico e processa notificações automaticamente.
-
-### Eventos consumidos
+### Consumed Events
 
 - AppointmentCreatedEvent
 - AppointmentUpdatedEvent
 - AppointmentCancelledEvent
 - AppointmentFinalizedEvent
 
+## Tests
 
-
-##  Testes
-
-Para executar os testes:
+To run the tests:
 
 ```bash
 ./mvnw test
@@ -125,6 +121,131 @@ Para executar os testes:
 
 ---
 
-## 👩‍💻 Desenvolvedora
+## Developer
+
+Viviane Desousa# Notification-Service
+
+Microservice developed with Spring Boot and Apache Kafka, responsible for consuming, processing, and managing asynchronous events related to hospital appointments.
+
+The application follows the Event-Driven Architecture pattern, consuming Kafka messages to handle operations involving the creation, updating, cancellation, and completion of medical appointments.
+
+The service also implements fault-tolerance strategies using the Retry Pattern and Dead Letter Topic (DLT), providing greater resilience and reliability in message processing.
+
+## Purpose
+
+This service consumes events sent through Apache Kafka and processes notifications related to:
+
+- Appointment creation
+- Appointment updates
+- Appointment cancellations
+- Appointment completion
+
+---
+
+## Technologies Used
+
+- Java 17
+- Spring Boot
+- Spring Kafka
+- Apache Kafka
+- Maven
+- Lombok
+- SLF4J
+- YAML Configuration
+
+## Project Structure
+
+```text
+src/main/java
+│
+├── consumer
+│   ├── AppointmentCreatedConsumer
+│   ├── AppointmentUpdatedConsumer
+│   ├── AppointmentCancelledConsumer
+│   └── AppointmentFinalizedConsumer
+│
+├── event
+│   ├── AppointmentCreatedEvent
+│   ├── AppointmentUpdatedEvent
+│   ├── AppointmentCancelledEvent
+│   └── AppointmentFinalizedEvent
+│
+├── config
+│   ├── KafkaConsumerConfig
+│   └── KafkaErrorConfig
+│
+└── NotificationServiceApplication
+```
+
+## Configuration
+
+The application settings are defined in the following file:
+
+```text
+src/main/resources/application.yaml
+```
+
+Example Kafka configuration:
+
+```yaml
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+```
+
+## How to Run the Project
+
+### Prerequisites
+
+- Java 17+
+- Maven
+- Apache Kafka running locally
+
+---
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/your-username/Notification-Service.git
+```
+
+---
+
+### Run the Application
+
+Linux/Mac:
+
+```bash
+./mvnw spring-boot:run
+```
+
+Windows:
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+## How It Works
+
+The service listens to Kafka topics related to medical appointment events and automatically processes notifications.
+
+### Consumed Events
+
+- AppointmentCreatedEvent
+- AppointmentUpdatedEvent
+- AppointmentCancelledEvent
+- AppointmentFinalizedEvent
+
+## Tests
+
+To run the tests:
+
+```bash
+./mvnw test
+```
+
+---
+
+## Developer
 
 Viviane Desousa
